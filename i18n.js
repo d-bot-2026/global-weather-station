@@ -6,12 +6,12 @@ export const pickLang = (l) => { for (const x of l || []) { const k = String(x).
 
 const zh = {
   tag: 'zh-Hant-TW', sp: '', and: '、', wd: '日一二三四五六',
-  names: { tc: '台中家', kh: '高雄281', tp: '台北99', jp: '東京181', it: '米蘭381', me: '你的位置' },
+  names: { tc: '台中家', kh: '高雄281', tp: '台北99', jp: '東京181', it: '米蘭381', nl: '格羅寧根', me: '你的位置' },
   wx: { S: '晴', P: '多雲', C: '陰', F: '有霧', R: '有雨', N: '下雪', L: '雷雨', T: '颱風' },
   title: { offEve: '假日預告', eve: '明日預告', off: '假日展望', day: '今日天氣' },
   date: (k, w, m, d) => (['今天 ', '明天 ', '後天 '][k] || '') + `週${zh.wd[w]} ${m}/${d}`, near: (k, w) => ['今天', '明天'][k] || `週${zh.wd[w]}`,
   range: (a, b) => `${a} 到 ${b} 度`, comma: '，',
-  why: { snow: '會下雪', rain: '很可能下雨', maybe: '可能下雨', vcold: (n) => `最低 ${n} 度很冷`, cool: (n) => `最低 ${n} 度偏冷`, vhot: (n) => `最高 ${n} 度很熱`, warm: (n) => `最高 ${n} 度偏熱` },
+  why: { wind: '風很大', snow: '會下雪', rain: '很可能下雨', maybe: '可能下雨', vcold: (n) => `最低 ${n} 度很冷`, cool: (n) => `最低 ${n} 度偏冷`, vhot: (n) => `最高 ${n} 度很熱`, warm: (n) => `最高 ${n} 度偏熱` },
   out: [() => '適合出門，戶外活動沒問題。', (w) => `可以出門，留意${w}。`, (w) => `不適合在戶外待太久，${w}。`],
   go: (a, b, t) => `要出門選 ${a} 到 ${b} 點，約 ${t} 度。`, cold: '整天都冷，穿厚外套。', coat: '早晚冷，穿外套出門。', hot: '白天熱，多喝水、防曬。',
   feel: (n) => `有風，體感只有 ${n} 度。`, muggy: (n) => `悶熱，體感到 ${n} 度。`, ice: '路面可能結冰，開車和走路放慢。',
@@ -26,25 +26,25 @@ const zh = {
     app: '全家天氣台', sub: 'Global Weather', big: '大字', gps: '我這裡排第一', gpsOn: '這裡已排第一', gpsWait: '找位置中…', share: '分享給家人', lang: '語言', wait: '讀取天氣中…',
     local: (w, h, m) => `當地週${zh.wd[w]} ${two(h)}:${two(m)}`, here: '，你在這裡', old: '預報太舊了，連上網路後再看。', until: (t) => `到當地 ${t}，`, src: '來源：', noOff: '當地官方警報暫時讀不到，請直接看當地氣象單位。',
     pop: (n) => `降雨機率最高 ${n}%`, elder: '給長輩的提醒', hour: (h) => `${h} 點`, next3: '接下來每 3 小時', late: '預報來源延遲中，數字可能偏舊。', nextAm: '下次換內容：當地早上 7 點', nextPm: '下次換內容：當地晚上 7 點', nextMid: '下次換內容：當地半夜 12 點', more: '看詳細', less: '收起',
-    offline: (t) => `現在連不上，先顯示 ${t} 的資料。`, dead: '現在連不上，請檢查網路後重新打開。', hereFail: '你所在地的天氣暫時讀不到，先看五個家的。', noGeo: '這支手機的瀏覽器不支援定位。', geoDeny: '沒有定位權限。要用的話，到手機設定裡允許這個網站使用位置。', geoFail: '現在抓不到位置，等一下再試。',
-    shareText: '全家天氣台：五個家的天氣放在同一頁。打開後拉到最下面，照步驟放到手機桌面。', copied: '網址複製好了，貼給家人就可以。', line: '你在 LINE 裡面，這裡不能裝成 App。', lineGo: '改用手機瀏覽器打開',
+    offline: (t) => `現在連不上，先顯示 ${t} 的資料。`, dead: '現在連不上，請檢查網路後重新打開。', hereFail: '你所在地的天氣暫時讀不到，先看家人那邊的。', noGeo: '這支手機的瀏覽器不支援定位。', geoDeny: '沒有定位權限。要用的話，到手機設定裡允許這個網站使用位置。', geoFail: '現在抓不到位置，等一下再試。',
+    shareText: '全家天氣台：各地家人的天氣放在同一頁。打開後拉到最下面，照步驟放到手機桌面。', copied: '網址複製好了，貼給家人就可以。', line: '你在 LINE 裡面，這裡不能裝成 App。', lineGo: '改用手機瀏覽器打開',
     pushH: '天氣通知', pushP: '早上 7 點說今天，晚上 7 點說明天，都照當地時間。連假只在前一晚和第一天早上說。', who: '要收哪裡的天氣', whenH: '什麼時候通知', am: '早上 7 點', pm: '晚上 7 點', al: '有警報或颱風時', on: '開啟通知', off: '關掉通知',
     iosFirst: '先照下面的步驟放到桌面，再從桌面圖示打開，就能開通知。', noPush: '這個瀏覽器不支援通知，請改用 Chrome。', one: '至少選一個地方。', pDeny: '沒有通知權限。要用的話，到手機設定裡允許全家天氣台發通知。', pOk: '通知開好了，馬上會收到一則測試。', pFail: '通知沒有開成功，等一下再試。', pOff: '通知關掉了。', pOffFail: '沒有關成功，等一下再試。', pSave: '通知設定改好了。', pSaveFail: '設定沒有存成功，等一下再試。',
     instH: '放到手機桌面，像 App 一樣打開', direct: '直接安裝', words: '手機是其他語言的話，找這個名稱：',
     ios: ['用 Safari 打開這個網頁。在 LINE 裡收到的話，先選「用預設瀏覽器開啟」。', '按分享鍵（方框加向上箭頭）。沒看到就先按「⋯」。', '往下滑，選「加入主畫面」。', '按右上角「加入」，桌面就會出現全家天氣台。', '要收通知的話，從桌面圖示打開，再按「開啟通知」。'],
     and: ['用 Chrome 打開這個網頁。在 LINE 裡收到的話，先選「用預設瀏覽器開啟」。', '按右上角「⋮」。', '選「加到主畫面」或「安裝應用程式」。', '按「安裝」，桌面就會出現全家天氣台。'],
-    f1: '台灣預報與警特報：中央氣象署。其他地方的預報：', f2: '（CC BY 4.0，經整理）。日本實測、警報與颱風路徑：日本氣象廳，經整理翻譯。義大利實測：ARPA Lombardia，警報：MeteoAlarm。', full: '看全文', f3: '遇到災害，一律以當地官方發布為準。',
+    f1: '台灣預報與警特報：中央氣象署。其他地方的預報：', f2: '（CC BY 4.0，經整理）。日本實測、警報與颱風路徑：日本氣象廳，經整理翻譯。義大利實測：ARPA Lombardia，警報：MeteoAlarm。荷蘭警報：MeteoAlarm／KNMI，實測：', full: '看全文', f3: '遇到災害，一律以當地官方發布為準。',
   },
 };
 
 const EW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], EM = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 const en = {
-  tag: 'en', sp: ' ', and: ', ', names: { tc: 'Taichung Home', kh: 'Kaohsiung 281', tp: 'Taipei 99', jp: 'Tokyo 181', it: 'Milan 381', me: 'Your location' },
+  tag: 'en', sp: ' ', and: ', ', names: { tc: 'Taichung Home', kh: 'Kaohsiung 281', tp: 'Taipei 99', jp: 'Tokyo 181', it: 'Milan 381', nl: 'Groningen', me: 'Your location' },
   wx: { S: 'sunny', P: 'partly cloudy', C: 'cloudy', F: 'foggy', R: 'rain', N: 'snow', L: 'thunderstorms', T: 'typhoon' },
   title: { offEve: 'days off ahead', eve: 'tomorrow', off: 'days off', day: 'today' },
   date: (k, w, m, d) => (['Today, ', 'Tomorrow, '][k] || '') + `${EW[w]} ${d} ${EM[m - 1]}`, near: (k, w) => ['Today', 'Tomorrow'][k] || EW[w],
   range: (a, b) => `${a} to ${b}°C`, comma: ', ',
-  why: { snow: 'snow expected', rain: 'rain is likely', maybe: 'it may rain', vcold: (n) => `very cold, down to ${n}°`, cool: (n) => `chilly, down to ${n}°`, vhot: (n) => `very hot, up to ${n}°`, warm: (n) => `hot, up to ${n}°` },
+  why: { wind: 'very windy', snow: 'snow expected', rain: 'rain is likely', maybe: 'it may rain', vcold: (n) => `very cold, down to ${n}°`, cool: (n) => `chilly, down to ${n}°`, vhot: (n) => `very hot, up to ${n}°`, warm: (n) => `hot, up to ${n}°` },
   out: [() => 'Good day to be outdoors.', (w) => `Fine to go out, but note: ${w}.`, (w) => `Not a day to stay outdoors for long: ${w}.`],
   go: (a, b, t) => `Best time to go out: ${a}:00 to ${b}:00, about ${t}°.`, cold: 'Cold all day, wear a heavy coat.', coat: 'Cold morning and evening, take a coat.', hot: 'Hot in the daytime. Drink water and use sunscreen.',
   feel: (n) => `Windy, feels like ${n}°.`, muggy: (n) => `Muggy, feels like ${n}°.`, ice: 'Roads may be icy, so slow down.',
@@ -59,25 +59,25 @@ const en = {
     app: 'Global Weather', sub: '全家天氣台', big: 'A+', gps: 'My place first', gpsOn: 'My place is first', gpsWait: 'Finding you…', share: 'Share with family', lang: 'Language', wait: 'Loading the weather…',
     local: (w, h, m) => `Local time ${EW[w]} ${two(h)}:${two(m)}`, here: ', you are here', old: 'This forecast is too old. Connect to the internet and try again.', until: (t) => `Until ${t} local time. `, src: 'Source: ', noOff: 'Official local warnings cannot be read right now. Please check the local weather service.',
     pop: (n) => `up to ${n}% chance of rain`, elder: 'For older family members', hour: (h) => `${two(h)}:00`, next3: 'Next hours, every 3 hours', late: 'The forecast source is delayed, so numbers may be old.', nextAm: 'Next update: 7 am local time', nextPm: 'Next update: 7 pm local time', nextMid: 'Next update: midnight local time', more: 'Show details', less: 'Hide details',
-    offline: (t) => `No connection. Showing data from ${t}.`, dead: 'No connection. Check the internet and open the page again.', hereFail: 'The weather at your location cannot be read right now. Here are the five homes.', noGeo: 'This browser does not support location.', geoDeny: 'Location is not allowed. You can allow it for this site in your phone settings.', geoFail: 'Your location cannot be found right now. Try again later.',
-    shareText: 'Global Weather: five family homes on one page. Open it, scroll to the bottom and follow the steps to add it to your phone.', copied: 'Link copied. Paste it to your family.', line: 'You are inside LINE, where this cannot be installed.', lineGo: 'Open in your browser',
+    offline: (t) => `No connection. Showing data from ${t}.`, dead: 'No connection. Check the internet and open the page again.', hereFail: 'The weather at your location cannot be read right now. Here are the family homes.', noGeo: 'This browser does not support location.', geoDeny: 'Location is not allowed. You can allow it for this site in your phone settings.', geoFail: 'Your location cannot be found right now. Try again later.',
+    shareText: 'Global Weather: the weather at every family home, on one page. Open it, scroll to the bottom and follow the steps to add it to your phone.', copied: 'Link copied. Paste it to your family.', line: 'You are inside LINE, where this cannot be installed.', lineGo: 'Open in your browser',
     pushH: 'Weather notifications', pushP: 'Today at 7 am, tomorrow at 7 pm, always in local time there. For days off, only the evening before and the first morning.', who: 'Which places', whenH: 'When to notify', am: '7 am', pm: '7 pm', al: 'Warnings and typhoons', on: 'Turn on notifications', off: 'Turn off notifications',
     iosFirst: 'First add this page to your Home Screen with the steps below. Then open it from its icon to turn on notifications.', noPush: 'This browser does not support notifications. Please use Chrome.', one: 'Choose at least one place.', pDeny: 'Notifications are not allowed. You can allow them in your phone settings.', pOk: 'Notifications are on. A test message will arrive shortly.', pFail: 'Notifications could not be turned on. Try again later.', pOff: 'Notifications are off.', pOffFail: 'Notifications could not be turned off. Try again later.', pSave: 'Notification settings saved.', pSaveFail: 'Settings could not be saved. Try again later.',
     instH: 'Add it to your phone like an app', direct: 'Install now', words: 'If your phone is in another language, look for:',
     ios: ['Open this page in Safari. If you got it in LINE, choose to open it in the default browser first.', 'Tap the Share button (a square with an up arrow). If you do not see it, tap “⋯” first.', 'Scroll down and choose “Add to Home Screen”.', 'Tap “Add” at the top right. The icon appears on your Home Screen.', 'For notifications, open the app from that icon and tap “Turn on notifications”.'],
     and: ['Open this page in Chrome. If you got it in LINE, choose to open it in the default browser first.', 'Tap “⋮” at the top right.', 'Choose “Add to Home screen” or “Install app”.', 'Tap “Install”. The icon appears on your home screen.'],
-    f1: 'Taiwan forecasts and warnings: Central Weather Administration. Other forecasts: ', f2: ' (CC BY 4.0, adapted). Japan observations, warnings and typhoon tracks: Japan Meteorological Agency, edited and translated. Italy observations: ARPA Lombardia. Italy warnings: MeteoAlarm.', full: 'Full text (Chinese)', f3: 'In an emergency, always follow the local authorities.',
+    f1: 'Taiwan forecasts and warnings: Central Weather Administration. Other forecasts: ', f2: ' (CC BY 4.0, adapted). Japan observations, warnings and typhoon tracks: Japan Meteorological Agency, edited and translated. Italy observations: ARPA Lombardia. Italy warnings: MeteoAlarm. Netherlands warnings: MeteoAlarm / KNMI, observations: ', full: 'Full text (Chinese)', f3: 'In an emergency, always follow the local authorities.',
   },
 };
 
 const IW = ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'], IL = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
 const it = {
-  tag: 'it', sp: ' ', and: ', ', names: { tc: 'Casa di Taichung', kh: 'Kaohsiung 281', tp: 'Taipei 99', jp: 'Tokyo 181', it: 'Milano 381', me: 'La tua posizione' },
+  tag: 'it', sp: ' ', and: ', ', names: { tc: 'Casa di Taichung', kh: 'Kaohsiung 281', tp: 'Taipei 99', jp: 'Tokyo 181', it: 'Milano 381', nl: 'Groninga', me: 'La tua posizione' },
   wx: { S: 'sereno', P: 'poco nuvoloso', C: 'nuvoloso', F: 'nebbia', R: 'pioggia', N: 'neve', L: 'temporali', T: 'tifone' },
   title: { offEve: 'prossimi giorni liberi', eve: 'domani', off: 'giorni liberi', day: 'oggi' },
   date: (k, w, m, d) => (['Oggi, ', 'Domani, '][k] || '') + `${IW[w]} ${d}/${m}`, near: (k, w) => ['Oggi', 'Domani'][k] || cap(IL[w]),
   range: (a, b) => `da ${a} a ${b} °C`, comma: ', ',
-  why: { snow: 'è prevista neve', rain: 'è probabile la pioggia', maybe: 'potrebbe piovere', vcold: (n) => `molto freddo, minima ${n}°`, cool: (n) => `fresco, minima ${n}°`, vhot: (n) => `molto caldo, massima ${n}°`, warm: (n) => `caldo, massima ${n}°` },
+  why: { wind: 'vento molto forte', snow: 'è prevista neve', rain: 'è probabile la pioggia', maybe: 'potrebbe piovere', vcold: (n) => `molto freddo, minima ${n}°`, cool: (n) => `fresco, minima ${n}°`, vhot: (n) => `molto caldo, massima ${n}°`, warm: (n) => `caldo, massima ${n}°` },
   out: [() => 'Buona giornata per stare all’aperto.', (w) => `Si può uscire, ma attenzione: ${w}.`, (w) => `Meglio non stare a lungo all’aperto: ${w}.`],
   go: (a, b, t) => `Momento migliore per uscire: dalle ${a} alle ${b}, circa ${t}°.`, cold: 'Freddo tutto il giorno, metti un cappotto pesante.', coat: 'Freddo al mattino e alla sera, porta una giacca.', hot: 'Caldo di giorno: bevi molta acqua e usa la crema solare.',
   feel: (n) => `C’è vento, temperatura percepita ${n}°.`, muggy: (n) => `Afa, temperatura percepita ${n}°.`, ice: 'Possibile ghiaccio sulle strade: vai piano, in auto e a piedi.',
@@ -92,24 +92,24 @@ const it = {
     app: 'Global Weather', sub: '全家天氣台', big: 'A+', gps: 'Prima la mia zona', gpsOn: 'Mia zona per prima', gpsWait: 'Ricerca posizione…', share: 'Condividi in famiglia', lang: 'Lingua', wait: 'Caricamento del meteo…',
     local: (w, h, m) => `Ora locale ${IW[w]} ${two(h)}:${two(m)}`, here: ', sei qui', old: 'Previsioni troppo vecchie. Connettiti a Internet e riprova.', until: (t) => `Fino al ${t}, ora locale. `, src: 'Fonte: ', noOff: 'Le allerte ufficiali locali non sono leggibili al momento. Consulta il servizio meteo locale.',
     pop: (n) => `probabilità di pioggia fino al ${n}%`, elder: 'Per i familiari anziani', hour: (h) => `ore ${h}`, next3: 'Prossime ore, ogni 3 ore', late: 'La fonte è in ritardo, i dati possono essere vecchi.', nextAm: 'Prossimo aggiornamento: ore 7 locali', nextPm: 'Prossimo aggiornamento: ore 19 locali', nextMid: 'Prossimo aggiornamento: mezzanotte locale', more: 'Mostra dettagli', less: 'Nascondi dettagli',
-    offline: (t) => `Nessuna connessione. Dati del ${t}.`, dead: 'Nessuna connessione. Controlla Internet e riapri la pagina.', hereFail: 'Il meteo della tua posizione non è disponibile ora. Ecco le cinque case.', noGeo: 'Questo browser non supporta la posizione.', geoDeny: 'Posizione non autorizzata. Puoi autorizzarla per questo sito nelle impostazioni del telefono.', geoFail: 'Posizione non trovata. Riprova più tardi.',
-    shareText: 'Global Weather: il meteo delle cinque case di famiglia in una pagina. Aprila, scorri in fondo e segui i passaggi per aggiungerla al telefono.', copied: 'Link copiato. Incollalo e invialo alla famiglia.', line: 'Sei dentro LINE, da qui non si può installare.', lineGo: 'Apri nel browser',
+    offline: (t) => `Nessuna connessione. Dati del ${t}.`, dead: 'Nessuna connessione. Controlla Internet e riapri la pagina.', hereFail: 'Il meteo della tua posizione non è disponibile ora. Ecco le case di famiglia.', noGeo: 'Questo browser non supporta la posizione.', geoDeny: 'Posizione non autorizzata. Puoi autorizzarla per questo sito nelle impostazioni del telefono.', geoFail: 'Posizione non trovata. Riprova più tardi.',
+    shareText: 'Global Weather: il meteo di tutte le case di famiglia in una pagina. Aprila, scorri in fondo e segui i passaggi per aggiungerla al telefono.', copied: 'Link copiato. Incollalo e invialo alla famiglia.', line: 'Sei dentro LINE, da qui non si può installare.', lineGo: 'Apri nel browser',
     pushH: 'Notifiche meteo', pushP: 'Alle 7 il meteo di oggi, alle 19 quello di domani, sempre in ora locale. Per i giorni liberi, solo la sera prima e il primo mattino.', who: 'Quali luoghi', whenH: 'Quando avvisare', am: 'Ore 7', pm: 'Ore 19', al: 'Allerte e tifoni', on: 'Attiva le notifiche', off: 'Disattiva le notifiche',
     iosFirst: 'Prima aggiungi la pagina alla schermata Home con i passaggi qui sotto. Poi aprila dall’icona per attivare le notifiche.', noPush: 'Questo browser non supporta le notifiche. Usa Chrome.', one: 'Scegli almeno un luogo.', pDeny: 'Notifiche non autorizzate. Puoi autorizzarle nelle impostazioni del telefono.', pOk: 'Notifiche attivate. Tra poco arriverà un messaggio di prova.', pFail: 'Attivazione non riuscita. Riprova più tardi.', pOff: 'Notifiche disattivate.', pOffFail: 'Disattivazione non riuscita. Riprova più tardi.', pSave: 'Impostazioni salvate.', pSaveFail: 'Salvataggio non riuscito. Riprova più tardi.',
     instH: 'Aggiungila al telefono come un’app', direct: 'Installa ora', words: 'Se il telefono è in un’altra lingua, cerca:',
     ios: ['Apri questa pagina in Safari. Se l’hai ricevuta su LINE, scegli prima di aprirla nel browser predefinito.', 'Tocca Condividi (quadrato con freccia in alto). Se non lo vedi, tocca prima “⋯”.', 'Scorri in basso e scegli “Aggiungi alla schermata Home”.', 'Tocca “Aggiungi” in alto a destra. L’icona appare nella schermata Home.', 'Per le notifiche, apri l’app da quell’icona e tocca “Attiva le notifiche”.'],
     and: ['Apri questa pagina in Chrome. Se l’hai ricevuta su LINE, scegli prima di aprirla nel browser predefinito.', 'Tocca “⋮” in alto a destra.', 'Scegli “Aggiungi a schermata Home” o “Installa app”.', 'Tocca “Installa”. L’icona appare nella schermata Home.'],
-    f1: 'Previsioni e allerte per Taiwan: Central Weather Administration. Altre previsioni: ', f2: ' (CC BY 4.0, dati rielaborati). Osservazioni e allerte Giappone, tifoni: Japan Meteorological Agency, testi rielaborati e tradotti. Osservazioni Italia: ARPA Lombardia. Allerte Italia: MeteoAlarm.', full: 'Testo completo (in cinese)', f3: 'In caso di emergenza segui sempre le autorità locali.',
+    f1: 'Previsioni e allerte per Taiwan: Central Weather Administration. Altre previsioni: ', f2: ' (CC BY 4.0, dati rielaborati). Osservazioni e allerte Giappone, tifoni: Japan Meteorological Agency, testi rielaborati e tradotti. Osservazioni Italia: ARPA Lombardia. Allerte Italia: MeteoAlarm. Allerte Paesi Bassi: MeteoAlarm / KNMI, osservazioni: ', full: 'Testo completo (in cinese)', f3: 'In caso di emergenza segui sempre le autorità locali.',
   },
 };
 
 const ja = {
-  tag: 'ja', sp: '', and: '、', wd: '日月火水木金土', names: { tc: '台中の家', kh: '高雄281', tp: '台北99', jp: '東京181', it: 'ミラノ381', me: '現在地' },
+  tag: 'ja', sp: '', and: '、', wd: '日月火水木金土', names: { tc: '台中の家', kh: '高雄281', tp: '台北99', jp: '東京181', it: 'ミラノ381', nl: 'フローニンゲン', me: '現在地' },
   wx: { S: '晴れ', P: '晴れ時々くもり', C: 'くもり', F: '霧', R: '雨', N: '雪', L: '雷雨', T: '台風' },
   title: { offEve: '休日の予報', eve: '明日の予報', off: '休日の天気', day: '今日の天気' },
   date: (k, w, m, d) => (['今日 ', '明日 ', '明後日 '][k] || '') + `${m}/${d}(${ja.wd[w]})`, near: (k, w) => ['今日', '明日'][k] || `${ja.wd[w]}曜日`,
   range: (a, b) => `${a}〜${b}度`, comma: '、',
-  why: { snow: '雪の予報', rain: '雨の可能性が高い', maybe: '雨が降るかもしれない', vcold: (n) => `最低${n}度でとても寒い`, cool: (n) => `最低${n}度で肌寒い`, vhot: (n) => `最高${n}度でとても暑い`, warm: (n) => `最高${n}度で暑い` },
+  why: { wind: '風がとても強い', snow: '雪の予報', rain: '雨の可能性が高い', maybe: '雨が降るかもしれない', vcold: (n) => `最低${n}度でとても寒い`, cool: (n) => `最低${n}度で肌寒い`, vhot: (n) => `最高${n}度でとても暑い`, warm: (n) => `最高${n}度で暑い` },
   out: [() => 'お出かけ日和です。', (w) => `外出できますが、ご注意ください（${w}）。`, (w) => `長時間の外出は控えめに（${w}）。`],
   go: (a, b, t) => `出かけるなら${a}時〜${b}時、約${t}度です。`, cold: '一日中寒いので、厚手のコートを。', coat: '朝晩は冷えるので、上着を。', hot: '日中は暑いので、水分補給と日焼け対策を。',
   feel: (n) => `風があり、体感は${n}度です。`, muggy: (n) => `蒸し暑く、体感は${n}度です。`, ice: '路面凍結のおそれ。運転も歩行もゆっくりと。',
@@ -124,14 +124,14 @@ const ja = {
     app: 'Global Weather', sub: '全家天氣台', big: 'A+', gps: '現在地を上に', gpsOn: '現在地が上です', gpsWait: '現在地を確認中…', share: '家族に共有', lang: '言語', wait: '天気を読み込み中…',
     local: (w, h, m) => `現地 ${ja.wd[w]}曜 ${two(h)}:${two(m)}`, here: '、現在地', old: '予報が古くなっています。ネットに接続してからご覧ください。', until: (t) => `現地 ${t} まで。`, src: '出典：', noOff: '現地の公式警報を読み込めません。現地の気象機関でご確認ください。',
     pop: (n) => `降水確率は最大${n}%`, elder: 'ご高齢の家族へ', hour: (h) => `${h}時`, next3: '3時間ごとの予報', late: '予報の更新が遅れています。', nextAm: '次の更新：現地 朝7時', nextPm: '次の更新：現地 夜7時', nextMid: '次の更新：現地 0時', more: '詳しく見る', less: '閉じる',
-    offline: (t) => `接続できません。${t} のデータを表示しています。`, dead: '接続できません。ネットを確認して開き直してください。', hereFail: '現在地の天気を読み込めません。5つの家の天気をご覧ください。', noGeo: 'このブラウザは位置情報に対応していません。', geoDeny: '位置情報が許可されていません。スマホの設定で、このサイトに許可してください。', geoFail: '現在地がわかりません。あとでもう一度お試しください。',
-    shareText: 'Global Weather：5つの家の天気を1ページで。開いて一番下の手順で、スマホのホーム画面に追加できます。', copied: 'リンクをコピーしました。家族に送ってください。', line: 'LINEの中ではインストールできません。', lineGo: 'ブラウザで開く',
+    offline: (t) => `接続できません。${t} のデータを表示しています。`, dead: '接続できません。ネットを確認して開き直してください。', hereFail: '現在地の天気を読み込めません。家族の家の天気をご覧ください。', noGeo: 'このブラウザは位置情報に対応していません。', geoDeny: '位置情報が許可されていません。スマホの設定で、このサイトに許可してください。', geoFail: '現在地がわかりません。あとでもう一度お試しください。',
+    shareText: 'Global Weather：家族みんなの家の天気を1ページで。開いて一番下の手順で、スマホのホーム画面に追加できます。', copied: 'リンクをコピーしました。家族に送ってください。', line: 'LINEの中ではインストールできません。', lineGo: 'ブラウザで開く',
     pushH: '天気の通知', pushP: '朝7時に今日、夜7時に明日の天気を、現地時間でお知らせします。連休は前日の夜と初日の朝だけです。', who: '通知する場所', whenH: '通知するタイミング', am: '朝7時', pm: '夜7時', al: '警報・台風のとき', on: '通知をオンにする', off: '通知をオフにする',
     iosFirst: '下の手順でホーム画面に追加し、そのアイコンから開くと通知をオンにできます。', noPush: 'このブラウザは通知に対応していません。Chromeをお使いください。', one: '場所を1つ以上選んでください。', pDeny: '通知が許可されていません。スマホの設定で許可してください。', pOk: '通知をオンにしました。まもなくテスト通知が届きます。', pFail: '通知をオンにできませんでした。あとでもう一度お試しください。', pOff: '通知をオフにしました。', pOffFail: 'オフにできませんでした。あとでもう一度お試しください。', pSave: '通知の設定を保存しました。', pSaveFail: '保存できませんでした。あとでもう一度お試しください。',
     instH: 'スマホに追加して、アプリのように使う', direct: 'インストール', words: 'スマホがほかの言語の場合は、この名前を探してください：',
     ios: ['Safariでこのページを開きます。LINEで受け取った場合は、先に既定のブラウザで開いてください。', '共有ボタン（四角に上矢印）を押します。見えないときは先に「⋯」を。', '下にスクロールして「ホーム画面に追加」を選びます。', '右上の「追加」を押すと、ホーム画面にアイコンが出ます。', '通知を使うには、そのアイコンから開いて「通知をオンにする」を押します。'],
     and: ['Chromeでこのページを開きます。LINEで受け取った場合は、先に既定のブラウザで開いてください。', '右上の「⋮」を押します。', '「ホーム画面に追加」または「アプリをインストール」を選びます。', '「インストール」を押すと、ホーム画面にアイコンが出ます。'],
-    f1: '台湾の予報と警報：中央気象署。その他の予報：', f2: '（CC BY 4.0、加工あり）。日本の観測・警報と台風進路：気象庁の情報を加工。イタリアの観測：ARPA Lombardia、警報：MeteoAlarm。', full: '全文（中国語）', f3: '災害時は必ず現地の公式発表に従ってください。',
+    f1: '台湾の予報と警報：中央気象署。その他の予報：', f2: '（CC BY 4.0、加工あり）。日本の観測・警報と台風進路：気象庁の情報を加工。イタリアの観測：ARPA Lombardia、警報：MeteoAlarm。オランダの警報：MeteoAlarm／KNMI、観測：', full: '全文（中国語）', f3: '災害時は必ず現地の公式発表に従ってください。',
   },
 };
 export const T = { zh, en, it, ja };
@@ -149,11 +149,11 @@ const TY = {
   it: { h: ['', 'Tifone in osservazione', 'Tifone in avvicinamento', 'Tifone in arrivo'], n: (t, d) => `Punto più vicino verso ${t}, ora locale, a circa ${d} km da qui.`, p: ['', 'La traiettoria può cambiare: controlla le notizie ogni giorno.', 'Togli gli oggetti dal balcone, prepara acqua e torcia e rientra prima del peggioramento.', 'Non uscire nel momento peggiore. Stai lontano da mare, fiumi e montagna. Per le chiusure segui gli avvisi locali.'] },
   ja: { h: ['', '台風情報', '台風接近', '台風襲来'], n: (t, d) => `現地 ${t} ごろに最も近づき、中心は約${d}km先の見込みです。`, p: ['', '進路は変わることがあります。1日1回は最新情報を。', 'ベランダを片付け、水と懐中電灯を用意し、荒れる前に帰宅を。', '最も荒れる時間は外出しないでください。海、川、山から離れ、休校・休業は自治体の発表を確認してください。'] },
 };
-const SRC = { jma: 'Japan Meteorological Agency', ma: 'MeteoAlarm / Aeronautica Militare', tc: 'Japan Meteorological Agency', cwa: 'Central Weather Administration' };
+const SRC = { jma: 'Japan Meteorological Agency', ma: 'MeteoAlarm / ', tc: 'Japan Meteorological Agency', cwa: 'Central Weather Administration' };
 export function alertText(a, lang) {
   if (a.hint) { const [h, p] = T[lang].hint[a.hint]; return { h, p }; }
   if (lang === 'zh' || !a.s) return a;
-  const src = lang === 'ja' && a.s !== 'ma' ? (a.s === 'cwa' ? '台湾中央気象署' : '気象庁') : SRC[a.s];
+  const src = lang === 'ja' && a.s !== 'ma' ? (a.s === 'cwa' ? '台湾中央気象署' : '気象庁') : SRC[a.s] + (a.s === 'ma' ? a.by || 'Aeronautica Militare' : '');
   if (a.s === 'tc') { const y = TY[lang], d = new Date(a.near), D = d.getUTCDate(), M = d.getUTCMonth() + 1; return { src, h: y.h[a.lv] + (a.name ? ` (${a.name})` : ''), p: y.n(`${lang === 'ja' ? `${M}/${D}` : lang === 'it' ? `${D}/${M}` : `${D} ${EM[M - 1]}`} ${two(d.getUTCHours())}:00`, a.km) + T[lang].sp + y.p[a.lv] }; }
   const c = CAT[lang][a.cat]; if (!c) return { ...a, src };
   if (a.s === 'cwa' && !a.g) return { src, h: lang === 'ja' ? `${c[0]} 警報` : `${LV[lang].警報}: ${c[0]}`, p: c[1] };

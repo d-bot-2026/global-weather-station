@@ -26,7 +26,7 @@ const UMB = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="cur
 const sky = (w, h) => w === 'T' ? '#3d3b52,#6a4a5e' : h >= 18 || h < 6 ? ('RLN'.includes(w) ? '#10263f,#24506f' : '#141c4a,#3b3a7c') : 'RLN'.includes(w) ? '#14506e,#2c7285' : 'CF'.includes(w) ? '#3b5578,#566f86' : h >= 16 ? '#5a3478,#b54a45' : h < 10 ? '#1f63a8,#a8553a' : '#0f62b5,#2479b8';
 
 // ---- 資料與排序 ----
-const order = ['kh', 'tp', 'jp', 'it'].map((k) => [Math.random(), k]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+const order = ['kh', 'tp', 'jp', 'it', 'nl'].map((k) => [Math.random(), k]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
 let data = mem.get('data'), pos = null, first = null, open = null, busy = false, last = 0;
 const night = (h) => h >= 18 || h < 6;
 
@@ -120,14 +120,14 @@ addEventListener('appinstalled', () => { $('inst').hidden = true; });
 
 // ---- 通知 ----
 const pref = { places: ['tc'], am: true, pm: true, alert: true, on: false, ...mem.get('push') };
-$('pwho').insertAdjacentHTML('beforeend', ['tc', 'kh', 'tp', 'jp', 'it'].map((k) => `<label class="sw"><span data-n="${k}"></span><input type="checkbox" id="p-${k}" ${pref.places.includes(k) ? 'checked' : ''}></label>`).join(''));
+$('pwho').insertAdjacentHTML('beforeend', ['tc', 'kh', 'tp', 'jp', 'it', 'nl'].map((k) => `<label class="sw"><span data-n="${k}"></span><input type="checkbox" id="p-${k}" ${pref.places.includes(k) ? 'checked' : ''}></label>`).join(''));
 for (const k of ['am', 'pm', 'alert']) $(k).checked = pref[k];
 const can = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 const pui = () => { $('pon').hidden = pref.on; $('poff').hidden = !pref.on; };
 if (!can) $('pform').hidden = true;
 const key = () => { const b = atob(VAPID.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - VAPID.length % 4) % 4)); return Uint8Array.from(b, (c) => c.charCodeAt(0)); };
 async function savePush(hello) {
-  pref.places = ['tc', 'kh', 'tp', 'jp', 'it'].filter((k) => $('p-' + k).checked);
+  pref.places = ['tc', 'kh', 'tp', 'jp', 'it', 'nl'].filter((k) => $('p-' + k).checked);
   for (const k of ['am', 'pm', 'alert']) pref[k] = $(k).checked;
   if (!pref.places.length) { say(u.one); return false; }
   const reg = await navigator.serviceWorker.ready;
