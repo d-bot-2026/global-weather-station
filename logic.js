@@ -92,6 +92,7 @@ export function hints(p, S) {
   if (S.some((s) => s.mm >= 50)) q.push({ lv: 2, hint: 'rain' });
   if (S.some((s) => s.gust >= (p.c === 'tw' ? 11 : 17))) q.push({ lv: 2, hint: 'wind' });
   if (p.c === 'tw' && lo <= 10) q.push({ lv: 1, hint: 'cold' });
+  if (p.c !== 'tw' && lo <= 0) q.push({ lv: 1, hint: 'ice' });
   if (S.some((s) => s.hi >= 36)) q.push({ lv: 2, hint: 'heat' });
   return q;
 }

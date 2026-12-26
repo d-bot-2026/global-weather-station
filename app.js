@@ -55,7 +55,7 @@ ${p.official === false ? `<p class="upd">${u.noOff}</p>` : ''}
 ${o ? S.map((x) => `<div class="day"><h3><span>${label(x.d, pl.today, lang)}</span><b>${x.lo}° / ${x.hi}°</b></h3><p>${sen(t.wx[x.w] + t.comma + u.pop(x.rain) + (umbrella(x, false, lang)[0] && S.length > 1 ? t.comma + low(umbrella(x, !!v.ty, lang)[1]) : ''))}${text(p, x, pl.off, lang)}</p></div>`).join('')
       + (k === 'tc' ? `<div class="old"><h3>${u.elder}</h3><ul>${elder(p, S, pl.L, lang).map((x) => `<li>${x}</li>`).join('')}</ul></div>` : '')
       + `<div class="hr scroll" tabindex="0" aria-label="${u.next3}">${next.map((x) => `<div>${u.hour(hr(x[0]))}${ic(x[4], night(hr(x[0])))}<b>${Math.round(x[1])}°</b>${x[3] ?? 0}%</div>`).join('')}</div>`
-      + `<p class="upd">${est ? u.model : u.meas}${est && p.last ? ' ' + u.last(when(p.last.at), Math.round(p.last.t * 10) / 10) : ''}</p>`
+      + `<p class="upd">${p.fix && est ? u.fix : est ? u.model : u.meas}${est && p.last ? ' ' + u.last(when(p.last.at), Math.round(p.last.t * 10) / 10) : ''}</p>`
       + `<p class="upd">${p.stale ? u.late + ' ' : ''}${pl.h < AM ? u.nextAm : pl.h < PM ? u.nextPm : u.nextMid}</p>` : ''}
 <button class="more" data-k="${k}">${o ? u.less : u.more}</button></section>`;
   }).join('');
