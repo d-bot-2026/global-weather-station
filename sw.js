@@ -1,5 +1,5 @@
 // 離線時仍能打開上次的畫面；收推播。只清自己的快取，不動同網域其他網站的。
-const PRE = 'global-weather-', CACHE = PRE + 'v2';
+const PRE = 'global-weather-', CACHE = PRE + 'v3';
 const ASSETS = ['./', 'index.html', 'style.css', 'app.js', 'logic.js', 'i18n.js', 'manifest.webmanifest', 'icon-192.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith(PRE) && x !== CACHE).map((x) => caches.delete(x)))).then(() => self.clients.claim())));

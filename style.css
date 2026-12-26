@@ -89,3 +89,4 @@ header>div{flex:1}#big{line-height:1.2;max-width:6.5em}
 .al a{color:inherit;font-weight:700}
 .al.mid{background:#b0440a}
 html:not([lang^=zh]) h1{font-size:1.5rem}
+.top .t{text-align:right}.top .t small{font:500 .8125rem/1.3 'Noto Sans TC',sans-serif;margin-top:4px}

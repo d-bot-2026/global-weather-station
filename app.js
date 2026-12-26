@@ -40,13 +40,13 @@ function draw() {
   if (!open) open = {};
   const html = ks.map((k, i) => {
     const p = P[k], v = view(p, now, lang), { pl, S } = v;
-    const at = new Date(pl.L);
-    const head = (w, c) => `<button class="top" data-k="${k}" aria-expanded="${!!o}">${ic(w, night(pl.h))}<span><h2>${t.names[k]}</h2><small>${p.sub && lang === 'zh' ? esc(p.sub) + '，' : ''}${u.local(at.getUTCDay(), pl.h, at.getUTCMinutes())}${k === first && k !== 'me' ? u.here : ''}</small></span><span class="t">${c == null ? '' : Math.round(c) + '<sup>°</sup>'}</span></button>`;
+    const at = new Date(pl.L), old = now - data.now > 3 * H, est = old || !p.meas;
+    const head = (w, c) => `<button class="top" data-k="${k}" aria-expanded="${!!o}">${ic(w, night(pl.h))}<span><h2>${t.names[k]}</h2><small>${p.sub && lang === 'zh' ? esc(p.sub) + '，' : ''}${u.local(at.getUTCDay(), pl.h, at.getUTCMinutes())}${k === first && k !== 'me' ? u.here : ''}</small></span><span class="t">${c == null ? '' : Math.round(c) + '<sup>°</sup>'}${c != null && est ? `<small>${u.est}</small>` : ''}</span></button>`;
     const o = open[k] ?? (i === 0 || k === 'tc' || v.alerts.some((a) => a.lv >= 2));
     open[k] = o;
     if (!S.length) return `<section class="pl" style="background:#3b5578">${head('C', null)}<p class="brief">${u.old}</p></section>`;
     const cur = p.h.filter((x) => x[0] <= pl.L && x[1] !== null).at(-1) || p.h[0], w = v.ty ? 'T' : cur[4], s = S[0];
-    const old = now - data.now > 3 * H, deg = !old && p.now ? p.now.t : cur[1];
+    const deg = !old && p.now ? p.now.t : cur[1];
     const next = p.h.filter((x) => x[0] > pl.L - H && x[1] !== null && hr(x[0]) % 3 === 0).slice(0, 8);
     return `<section class="pl" style="background:linear-gradient(170deg,${sky(w, pl.h)})">${head(w, deg)}
 <div class="brief"><span class="um ${v.um[0]}">${UMB}${v.um[1]}</span><span>${near(s.d, pl.today, lang)}${t.sp ? ': ' : ' '}${t.range(s.lo, s.hi)}${t.comma}${t.wx[s.w]}</span></div>
@@ -55,6 +55,7 @@ ${p.official === false ? `<p class="upd">${u.noOff}</p>` : ''}
 ${o ? S.map((x) => `<div class="day"><h3><span>${label(x.d, pl.today, lang)}</span><b>${x.lo}° / ${x.hi}°</b></h3><p>${sen(t.wx[x.w] + t.comma + u.pop(x.rain) + (umbrella(x, false, lang)[0] && S.length > 1 ? t.comma + low(umbrella(x, !!v.ty, lang)[1]) : ''))}${text(p, x, pl.off, lang)}</p></div>`).join('')
       + (k === 'tc' ? `<div class="old"><h3>${u.elder}</h3><ul>${elder(p, S, pl.L, lang).map((x) => `<li>${x}</li>`).join('')}</ul></div>` : '')
       + `<div class="hr scroll" tabindex="0" aria-label="${u.next3}">${next.map((x) => `<div>${u.hour(hr(x[0]))}${ic(x[4], night(hr(x[0])))}<b>${Math.round(x[1])}°</b>${x[3] ?? 0}%</div>`).join('')}</div>`
+      + `<p class="upd">${est ? u.model : u.meas}${est && p.last ? ' ' + u.last(when(p.last.at), Math.round(p.last.t * 10) / 10) : ''}</p>`
       + `<p class="upd">${p.stale ? u.late + ' ' : ''}${pl.h < AM ? u.nextAm : pl.h < PM ? u.nextPm : u.nextMid}</p>` : ''}
 <button class="more" data-k="${k}">${o ? u.less : u.more}</button></section>`;
   }).join('');

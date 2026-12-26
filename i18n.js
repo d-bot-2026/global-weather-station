@@ -21,6 +21,7 @@ const zh = {
   el: { meds: '常吃的藥先備好 3 天份，有回診就先打電話改期。', torch: '手電筒放床邊，停電時別摸黑走動。', bed: (n) => `體感最低 ${n} 度。起床先在床邊坐一下，穿好外套再下床。`, hat: '出門戴帽子、圍巾，運動改到中午前後。', bath: '洗澡趁傍晚前，用瓦斯熱水器或暖爐時窗戶留縫通風。', heat: '中午前後待在室內，該開冷氣就開，定時喝水。', slip: '地面濕滑，出門穿防滑鞋。', colder: (w, n) => `週${zh.wd[w]}變冷，最高只有 ${n} 度，厚衣服先拿出來。`, warmer: (w, a, b) => `週${zh.wd[w]}回暖到 ${a} 度，但清早還是 ${b} 度，外套別急著收。`, calm: '天氣平穩，照平常作息就好，出門記得帶水。', push: '長輩：' },
   hello: ['通知開好了', (w) => `之後會收到 ${w} 的天氣，時間照當地時鐘。`],
   ui: {
+    est: '估計值', meas: '現在氣溫是附近測站的實測。', model: '現在氣溫是電腦模式的估計值，可能差幾度。', last: (d, n) => `附近測站最近一次實測：${d}，${n} 度。`,
     app: '全家天氣台', sub: 'Global Weather', big: '大字', gps: '我這裡排第一', gpsOn: '這裡已排第一', gpsWait: '找位置中…', share: '分享給家人', lang: '語言', wait: '讀取天氣中…',
     local: (w, h, m) => `當地週${zh.wd[w]} ${two(h)}:${two(m)}`, here: '，你在這裡', old: '預報太舊了，連上網路後再看。', until: (t) => `到當地 ${t}，`, src: '來源：', noOff: '當地官方警報暫時讀不到，請直接看當地氣象單位。',
     pop: (n) => `降雨機率最高 ${n}%`, elder: '給長輩的提醒', hour: (h) => `${h} 點`, next3: '接下來每 3 小時', late: '預報來源延遲中，數字可能偏舊。', nextAm: '下次換內容：當地早上 7 點', nextPm: '下次換內容：當地晚上 7 點', nextMid: '下次換內容：當地半夜 12 點', more: '看詳細', less: '收起',
@@ -31,7 +32,7 @@ const zh = {
     instH: '放到手機桌面，像 App 一樣打開', direct: '直接安裝', words: '手機是其他語言的話，找這個名稱：',
     ios: ['用 Safari 打開這個網頁。在 LINE 裡收到的話，先選「用預設瀏覽器開啟」。', '按分享鍵（方框加向上箭頭）。沒看到就先按「⋯」。', '往下滑，選「加入主畫面」。', '按右上角「加入」，桌面就會出現全家天氣台。', '要收通知的話，從桌面圖示打開，再按「開啟通知」。'],
     and: ['用 Chrome 打開這個網頁。在 LINE 裡收到的話，先選「用預設瀏覽器開啟」。', '按右上角「⋮」。', '選「加到主畫面」或「安裝應用程式」。', '按「安裝」，桌面就會出現全家天氣台。'],
-    f1: '台灣預報與警特報：中央氣象署。其他地方的預報：', f2: '（CC BY 4.0，經整理）。日本警報與颱風路徑：日本氣象廳，經整理翻譯。義大利警報：MeteoAlarm。', full: '看全文', f3: '遇到災害，一律以當地官方發布為準。',
+    f1: '台灣預報與警特報：中央氣象署。其他地方的預報：', f2: '（CC BY 4.0，經整理）。日本實測、警報與颱風路徑：日本氣象廳，經整理翻譯。義大利實測：ARPA Lombardia，警報：MeteoAlarm。', full: '看全文', f3: '遇到災害，一律以當地官方發布為準。',
   },
 };
 
@@ -52,6 +53,7 @@ const en = {
   el: { meds: 'Keep 3 days of regular medicine at home, and call to move any clinic visit.', torch: 'Keep a torch by the bed. Do not walk in the dark if the power goes out.', bed: (n) => `Feels like ${n}° at the lowest. Sit on the edge of the bed first and put on a jacket before standing up.`, hat: 'Wear a hat and scarf, and exercise around midday.', bath: 'Bathe before evening. Keep a window slightly open when using a gas water heater or stove.', heat: 'Stay indoors around midday, use the air conditioning and drink water regularly.', slip: 'The ground is slippery, so wear shoes with grip.', colder: (w, n) => `Colder on ${EW[w]}, only ${n}° at best. Get warm clothes ready.`, warmer: (w, a, b) => `Up to ${a}° on ${EW[w]}, but still ${b}° early in the morning. Keep the coat handy.`, calm: 'Calm weather. Keep to your usual routine and take water when you go out.', push: 'Elders: ' },
   hello: ['Notifications are on', (w) => `You will get the weather for ${w}, at local time there.`],
   ui: {
+    est: 'estimate', meas: 'The current temperature is measured at a nearby station.', model: 'The current temperature is a model estimate and may be a few degrees off.', last: (d, n) => `Last measured nearby: ${n}° at ${d}.`,
     app: 'Global Weather', sub: '全家天氣台', big: 'A+', gps: 'My place first', gpsOn: 'My place is first', gpsWait: 'Finding you…', share: 'Share with family', lang: 'Language', wait: 'Loading the weather…',
     local: (w, h, m) => `Local time ${EW[w]} ${two(h)}:${two(m)}`, here: ', you are here', old: 'This forecast is too old. Connect to the internet and try again.', until: (t) => `Until ${t} local time. `, src: 'Source: ', noOff: 'Official local warnings cannot be read right now. Please check the local weather service.',
     pop: (n) => `up to ${n}% chance of rain`, elder: 'For older family members', hour: (h) => `${two(h)}:00`, next3: 'Next hours, every 3 hours', late: 'The forecast source is delayed, so numbers may be old.', nextAm: 'Next update: 7 am local time', nextPm: 'Next update: 7 pm local time', nextMid: 'Next update: midnight local time', more: 'Show details', less: 'Hide details',
@@ -62,7 +64,7 @@ const en = {
     instH: 'Add it to your phone like an app', direct: 'Install now', words: 'If your phone is in another language, look for:',
     ios: ['Open this page in Safari. If you got it in LINE, choose to open it in the default browser first.', 'Tap the Share button (a square with an up arrow). If you do not see it, tap “⋯” first.', 'Scroll down and choose “Add to Home Screen”.', 'Tap “Add” at the top right. The icon appears on your Home Screen.', 'For notifications, open the app from that icon and tap “Turn on notifications”.'],
     and: ['Open this page in Chrome. If you got it in LINE, choose to open it in the default browser first.', 'Tap “⋮” at the top right.', 'Choose “Add to Home screen” or “Install app”.', 'Tap “Install”. The icon appears on your home screen.'],
-    f1: 'Taiwan forecasts and warnings: Central Weather Administration. Other forecasts: ', f2: ' (CC BY 4.0, adapted). Japan warnings and typhoon tracks: Japan Meteorological Agency, edited and translated. Italy warnings: MeteoAlarm.', full: 'Full text (Chinese)', f3: 'In an emergency, always follow the local authorities.',
+    f1: 'Taiwan forecasts and warnings: Central Weather Administration. Other forecasts: ', f2: ' (CC BY 4.0, adapted). Japan observations, warnings and typhoon tracks: Japan Meteorological Agency, edited and translated. Italy observations: ARPA Lombardia. Italy warnings: MeteoAlarm.', full: 'Full text (Chinese)', f3: 'In an emergency, always follow the local authorities.',
   },
 };
 
@@ -83,6 +85,7 @@ const it = {
   el: { meds: 'Tieni in casa le medicine abituali per 3 giorni e telefona per spostare le visite.', torch: 'Tieni una torcia vicino al letto. Se manca la luce, non camminare al buio.', bed: (n) => `Temperatura percepita minima ${n}°. Prima di alzarti siediti sul bordo del letto e metti una giacca.`, hat: 'Metti cappello e sciarpa e fai movimento nelle ore centrali.', bath: 'Fai il bagno prima di sera. Con scaldabagno a gas o stufa lascia una finestra socchiusa.', heat: 'Resta in casa nelle ore centrali, usa il condizionatore e bevi spesso.', slip: 'Terreno scivoloso: usa scarpe antiscivolo.', colder: (w, n) => `${cap(IL[w])} farà più freddo, massima ${n}°. Prepara i vestiti pesanti.`, warmer: (w, a, b) => `${cap(IL[w])} si sale a ${a}°, ma al mattino presto ancora ${b}°. Tieni la giacca a portata di mano.`, calm: 'Tempo tranquillo. Segui le tue abitudini e porta dell’acqua quando esci.', push: 'Anziani: ' },
   hello: ['Notifiche attivate', (w) => `Riceverai il meteo di ${w}, secondo l’ora locale.`],
   ui: {
+    est: 'stima', meas: 'La temperatura attuale è misurata da una stazione vicina.', model: 'La temperatura attuale è una stima del modello e può sbagliare di qualche grado.', last: (d, n) => `Ultima misura vicina: ${n}° (${d}).`,
     app: 'Global Weather', sub: '全家天氣台', big: 'A+', gps: 'Prima la mia zona', gpsOn: 'Mia zona per prima', gpsWait: 'Ricerca posizione…', share: 'Condividi in famiglia', lang: 'Lingua', wait: 'Caricamento del meteo…',
     local: (w, h, m) => `Ora locale ${IW[w]} ${two(h)}:${two(m)}`, here: ', sei qui', old: 'Previsioni troppo vecchie. Connettiti a Internet e riprova.', until: (t) => `Fino al ${t}, ora locale. `, src: 'Fonte: ', noOff: 'Le allerte ufficiali locali non sono leggibili al momento. Consulta il servizio meteo locale.',
     pop: (n) => `probabilità di pioggia fino al ${n}%`, elder: 'Per i familiari anziani', hour: (h) => `ore ${h}`, next3: 'Prossime ore, ogni 3 ore', late: 'La fonte è in ritardo, i dati possono essere vecchi.', nextAm: 'Prossimo aggiornamento: ore 7 locali', nextPm: 'Prossimo aggiornamento: ore 19 locali', nextMid: 'Prossimo aggiornamento: mezzanotte locale', more: 'Mostra dettagli', less: 'Nascondi dettagli',
@@ -93,7 +96,7 @@ const it = {
     instH: 'Aggiungila al telefono come un’app', direct: 'Installa ora', words: 'Se il telefono è in un’altra lingua, cerca:',
     ios: ['Apri questa pagina in Safari. Se l’hai ricevuta su LINE, scegli prima di aprirla nel browser predefinito.', 'Tocca Condividi (quadrato con freccia in alto). Se non lo vedi, tocca prima “⋯”.', 'Scorri in basso e scegli “Aggiungi alla schermata Home”.', 'Tocca “Aggiungi” in alto a destra. L’icona appare nella schermata Home.', 'Per le notifiche, apri l’app da quell’icona e tocca “Attiva le notifiche”.'],
     and: ['Apri questa pagina in Chrome. Se l’hai ricevuta su LINE, scegli prima di aprirla nel browser predefinito.', 'Tocca “⋮” in alto a destra.', 'Scegli “Aggiungi a schermata Home” o “Installa app”.', 'Tocca “Installa”. L’icona appare nella schermata Home.'],
-    f1: 'Previsioni e allerte per Taiwan: Central Weather Administration. Altre previsioni: ', f2: ' (CC BY 4.0, dati rielaborati). Allerte Giappone e tifoni: Japan Meteorological Agency, testi rielaborati e tradotti. Allerte Italia: MeteoAlarm.', full: 'Testo completo (in cinese)', f3: 'In caso di emergenza segui sempre le autorità locali.',
+    f1: 'Previsioni e allerte per Taiwan: Central Weather Administration. Altre previsioni: ', f2: ' (CC BY 4.0, dati rielaborati). Osservazioni e allerte Giappone, tifoni: Japan Meteorological Agency, testi rielaborati e tradotti. Osservazioni Italia: ARPA Lombardia. Allerte Italia: MeteoAlarm.', full: 'Testo completo (in cinese)', f3: 'In caso di emergenza segui sempre le autorità locali.',
   },
 };
 
@@ -113,6 +116,7 @@ const ja = {
   el: { meds: 'いつもの薬を3日分用意し、通院の予定は電話で変更を。', torch: '懐中電灯を枕元に。停電中は暗い中を歩かないでください。', bed: (n) => `体感は最低${n}度。起きたらまずベッドに座り、上着を着てから立ちましょう。`, hat: '外出時は帽子とマフラーを。運動は昼前後に。', bath: '入浴は夕方までに。ガス給湯器やストーブの使用中は窓を少し開けて換気を。', heat: '昼前後は室内で過ごし、冷房を使い、こまめに水分を。', slip: '足元が滑りやすいので、滑りにくい靴を。', colder: (w, n) => `${ja.wd[w]}曜日は寒くなり、最高でも${n}度。厚手の服の準備を。`, warmer: (w, a, b) => `${ja.wd[w]}曜日は${a}度まで上がりますが、早朝は${b}度。上着はまだ手元に。`, calm: '天気は安定しています。いつも通りに過ごし、外出時は水を持って。', push: 'ご高齢の方：' },
   hello: ['通知をオンにしました', (w) => `${w}の天気を、現地時間に合わせてお届けします。`],
   ui: {
+    est: '推定値', meas: '現在の気温は近くの観測所の実測値です。', model: '現在の気温はモデルによる推定値で、数度ずれることがあります。', last: (d, n) => `近くの観測所の最新の実測：${d}、${n}度。`,
     app: 'Global Weather', sub: '全家天氣台', big: 'A+', gps: '現在地を上に', gpsOn: '現在地が上です', gpsWait: '現在地を確認中…', share: '家族に共有', lang: '言語', wait: '天気を読み込み中…',
     local: (w, h, m) => `現地 ${ja.wd[w]}曜 ${two(h)}:${two(m)}`, here: '、現在地', old: '予報が古くなっています。ネットに接続してからご覧ください。', until: (t) => `現地 ${t} まで。`, src: '出典：', noOff: '現地の公式警報を読み込めません。現地の気象機関でご確認ください。',
     pop: (n) => `降水確率は最大${n}%`, elder: 'ご高齢の家族へ', hour: (h) => `${h}時`, next3: '3時間ごとの予報', late: '予報の更新が遅れています。', nextAm: '次の更新：現地 朝7時', nextPm: '次の更新：現地 夜7時', nextMid: '次の更新：現地 0時', more: '詳しく見る', less: '閉じる',
@@ -123,7 +127,7 @@ const ja = {
     instH: 'スマホに追加して、アプリのように使う', direct: 'インストール', words: 'スマホがほかの言語の場合は、この名前を探してください：',
     ios: ['Safariでこのページを開きます。LINEで受け取った場合は、先に既定のブラウザで開いてください。', '共有ボタン（四角に上矢印）を押します。見えないときは先に「⋯」を。', '下にスクロールして「ホーム画面に追加」を選びます。', '右上の「追加」を押すと、ホーム画面にアイコンが出ます。', '通知を使うには、そのアイコンから開いて「通知をオンにする」を押します。'],
     and: ['Chromeでこのページを開きます。LINEで受け取った場合は、先に既定のブラウザで開いてください。', '右上の「⋮」を押します。', '「ホーム画面に追加」または「アプリをインストール」を選びます。', '「インストール」を押すと、ホーム画面にアイコンが出ます。'],
-    f1: '台湾の予報と警報：中央気象署。その他の予報：', f2: '（CC BY 4.0、加工あり）。日本の警報と台風進路：気象庁の情報を加工。イタリアの警報：MeteoAlarm。', full: '全文（中国語）', f3: '災害時は必ず現地の公式発表に従ってください。',
+    f1: '台湾の予報と警報：中央気象署。その他の予報：', f2: '（CC BY 4.0、加工あり）。日本の観測・警報と台風進路：気象庁の情報を加工。イタリアの観測：ARPA Lombardia、警報：MeteoAlarm。', full: '全文（中国語）', f3: '災害時は必ず現地の公式発表に従ってください。',
   },
 };
 export const T = { zh, en, it, ja };
