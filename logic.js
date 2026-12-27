@@ -21,7 +21,7 @@ export function plan(p, now) {
   const L = now + p.tz * H, today = ymd(L), h = hr(L), eve = h >= PM;
   const s = eve ? add(today, 1) : today, off = isOff(p.c, s), days = [s];
   if (off) while (days.length < 3 && isOff(p.c, add(days.at(-1), 1))) days.push(add(days.at(-1), 1));
-  return { L, today, h, eve, off, days, title: off ? (eve ? 'offEve' : 'off') : eve ? 'eve' : 'day' };
+  return { L, today, h, eve, off, days };
 }
 // 推播：上班日早上講今天、前一晚講明天；連假只在前一晚和第一天早上講，中間不吵
 export function pushSlot(p, now) {
@@ -32,7 +32,8 @@ export function pushSlot(p, now) {
 export function sum(p, d, L) {
   const all = p.h.filter((x) => ymd(x[0]) === d);
   const a = all.filter((x) => x[1] !== null);
-  if (a.length < 3) return null;
+  // 沒有資料，或只涵蓋到那天的一部分，就當作沒有，不拿半天的數字充數
+  if (a.length < 3 || hr(a.at(-1)[0]) < 17) return null;
   const f = a.filter((x) => x[0] + H > L), fut = f.length ? f : a;
   const w = fut.filter((x) => hr(x[0]) >= 6 && hr(x[0]) < 22), use = w.length ? w : fut;
   const ts = a.map((x) => x[1]);
@@ -115,22 +116,41 @@ export function elder(p, S, L, lang) {
   if (!q.length) q.push(e.calm);
   return q.slice(0, 4);
 }
+// 沿用舊資料時：舊的現在氣溫不算現在，過期警報拿掉；沒寫期限的警報超過 3 小時也拿掉，並改成「讀不到」
+export function aged(p, got, now) {
+  const age = now - got, q = { ...p, alerts: (p.alerts || []).filter((a) => a.to ? a.to > now : age < 3 * H) };
+  if (age > 1.5 * H) { q.now = null; q.meas = false; }
+  if (age > 3 * H && q.official !== null) q.official = false;
+  return q;
+}
+// miss = 該講的第一天沒有資料。這時要明說，不可以拿後面的日子頂替
 export function view(p, now, lang) {
-  const pl = plan(p, now), S = pl.days.map((d) => sum(p, d, pl.L)).filter(Boolean);
+  p = { ...p, alerts: (p.alerts || []).filter((a) => !a.to || a.to > now) };
+  const pl = plan(p, now), all = pl.days.map((d) => sum(p, d, pl.L)), S = all.filter(Boolean), miss = !all[0];
   const put = (l) => l.sort((a, b) => b.lv - a.lv).map((a) => ({ ...a, ...alertText(a, lang) }));
-  if (!S.length) return { pl, S, alerts: put([...(p.alerts || [])]) };
+  if (!S.length) return { pl, S, miss, alerts: put([...(p.alerts || [])]) };
   const ty = (p.alerts || []).find((a) => a.ty && a.lv >= 2);
   const has = new Set((p.alerts || []).map((a) => a.cat)); if (has.has('gale')) has.add('wind');
   // 官方已有同類警報時，不再重複自己推算的提醒
-  return { pl, S, ty, um: umbrella(S[0], !!ty, lang), alerts: put([...(p.alerts || []), ...hints(p, S).filter((x) => !has.has(x.hint))]) };
+  return { pl, S, miss, ty, um: umbrella(S[0], !!ty, lang), alerts: put([...(p.alerts || []), ...hints(p, S).filter((x) => !has.has(x.hint))]) };
 }
+// 推播送出後改不了，也可能隔天才被看到，所以只寫日期和星期，不寫今天、明天
+export const abs = (d, lang) => T[lang].date(9, dow(d), +d.slice(5, 7), +d.slice(8));
+const clock = (ms) => new Date(ms).toISOString().slice(11, 16);
 export function pushText(id, p, now, lang = 'zh') {
-  const t = T[lang], v = view(p, now, lang); if (!v.S.length) return null;
-  const end = t.sp ? '. ' : '。';
-  const lines = v.S.map((s) => `${near(s.d, v.pl.today, lang)}${t.sp ? ': ' : ' '}${t.range(s.lo, s.hi)}${t.comma}${t.wx[s.w]}${t.comma}${t.sp ? umbrella(s, !!v.ty, lang)[1].toLowerCase() : umbrella(s, !!v.ty, lang)[1]}${end}`.trim());
-  if (v.S.length === 1) lines[0] += t.sp + text(p, v.S[0], v.pl.off, lang);
+  const t = T[lang], v = view(p, now, lang); if (v.miss) return null;
+  const c = t.sp ? ': ' : ' ', one = v.S.length === 1;
+  const lines = v.S.map((s) => {
+    const u = umbrella(s, !!v.ty, lang)[1];
+    return `${one ? '' : abs(s.d, lang) + c}${t.range(s.lo, s.hi)}${t.comma}${t.wx[s.w]}${t.comma}${t.sp ? u.toLowerCase() + '.' : u + '。'}`;
+  });
+  if (one) lines[0] += t.sp + text(p, v.S[0], v.pl.off, lang);
   if (v.alerts[0]) lines.unshift(t.sp ? `[${v.alerts[0].h}]` : `【${v.alerts[0].h}】`);
   if (id === 'tc') lines.push(t.el.push + elder(p, v.S, v.pl.L, lang)[0]);
-  const body = lines.join('\n'), max = t.sp ? 360 : 220;
-  return { title: `${t.names[id]}${t.sp ? ': ' : ' '}${t.title[v.pl.title]}`, body: body.length > max ? body.slice(0, max - 1) + '…' : body };
+  const body = lines.map((x) => x.trim()).join('\n'), max = t.sp ? 360 : 220;
+  return { title: `${t.names[id]}${c}${abs(v.S[0].d, lang)}${one ? '' : ' – ' + abs(v.S.at(-1).d, lang)}`, body: body.length > max ? body.slice(0, max - 1) + '…' : body };
+}
+export function alertPush(id, p, a, now, lang = 'zh') {
+  const t = T[lang], x = alertText(a, lang), L = now + p.tz * H, to = a.to && a.to + p.tz * H;
+  return { title: `${t.names[id]}${t.sp ? ': ' : ' '}${x.h}`, body: `${abs(ymd(L), lang)}${to ? ` → ${abs(ymd(to), lang)} ${clock(to)}` : ` ${clock(L)}`}\n${x.p}` };
 }

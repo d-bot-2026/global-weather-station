@@ -1,4 +1,4 @@
-import { AM, PM, hr, label, near, text, elder, view, umbrella } from './logic.js';
+import { AM, PM, hr, label, near, text, elder, view, umbrella, aged } from './logic.js';
 import { T, LANGS, pickLang } from './i18n.js';
 const API = 'https://tcxcerpwopgzjhqisuak.supabase.co/functions/v1/global-weather';
 const VAPID = 'BMugR-Z9CRJJcDuXAzkTmLy9sUhw_PyC2i2umX3ywZ7pR2wHz1jKPFQx6wbL1fjtRTZMemdAwu5HKajDkfFocS4'; // 公鑰
@@ -39,24 +39,23 @@ function draw() {
   const ks = [...new Set([first, 'tc', ...order].filter((k) => k && P[k]))], now = Date.now();
   if (!open) open = {};
   const html = ks.map((k, i) => {
-    const p = P[k], v = view(p, now, lang), { pl, S } = v;
-    const at = new Date(pl.L), old = now - data.now > 3 * H, est = old || !p.meas;
+    const got = Math.min(P[k].at || data.now, data.now), p = aged(P[k], data.now, now), v = view(p, now, lang), { pl, S } = v;
+    const at = new Date(pl.L), est = !p.meas;
     const head = (w, c) => `<button class="top" data-k="${k}" aria-expanded="${!!o}">${ic(w, night(pl.h))}<span><h2>${t.names[k]}</h2><small>${p.sub && lang === 'zh' ? esc(p.sub) + '，' : ''}${u.local(at.getUTCDay(), pl.h, at.getUTCMinutes())}${k === first && k !== 'me' ? u.here : ''}</small></span><span class="t">${c == null ? '' : Math.round(c) + '<sup>°</sup>'}${c != null && est ? `<small>${u.est}</small>` : ''}</span></button>`;
     const o = open[k] ?? (i === 0 || k === 'tc' || v.alerts.some((a) => a.lv >= 2));
     open[k] = o;
-    if (!S.length) return `<section class="pl" style="background:#3b5578">${head('C', null)}<p class="brief">${u.old}</p></section>`;
-    const cur = p.h.filter((x) => x[0] <= pl.L && x[1] !== null).at(-1) || p.h[0], w = v.ty ? 'T' : cur[4], s = S[0];
-    const deg = !old && p.now ? p.now.t : cur[1];
+    const cur = p.h.find((x) => x[1] !== null && Math.abs(pl.L - x[0]) < 3 * H && x[0] > pl.L - H), w = v.ty ? 'T' : cur ? cur[4] : 'C', s = S[0];
+    const deg = p.now ? p.now.t : cur ? cur[1] : null, stale = now - got > 4 * H;
     const next = p.h.filter((x) => x[0] > pl.L - H && x[1] !== null && hr(x[0]) % 3 === 0).slice(0, 8);
     return `<section class="pl" style="background:linear-gradient(170deg,${sky(w, pl.h)})">${head(w, deg)}
-<div class="brief"><span class="um ${v.um[0]}">${UMB}${v.um[1]}</span><span>${near(s.d, pl.today, lang)}${t.sp ? ': ' : ' '}${t.range(s.lo, s.hi)}${t.comma}${t.wx[s.w]}</span></div>
+${v.miss ? `<p class="brief">${u.none(label(pl.days[0], pl.today, lang).trim())}</p>` : `<div class="brief"><span class="um ${v.um[0]}">${UMB}${v.um[1]}</span><span>${near(s.d, pl.today, lang)}${t.sp ? ': ' : ' '}${t.range(s.lo, s.hi)}${t.comma}${t.wx[s.w]}</span></div>`}${stale && S.length ? `<p class="upd">${u.from(new Date(got).toLocaleString(...DT()))}</p>` : ''}
 ${v.alerts.map((a) => `<div class="al ${['', 'soft', 'mid', ''][a.lv]}"><h3>${esc(a.h)}</h3><p>${esc(a.p)}</p>${a.src ? `<p class="src">${a.to ? u.until(when(a.to + p.tz * H)) : ''}${u.src}${esc(a.src)}${a.web ? ` <a href="${esc(a.web)}">${u.full}</a>` : ''}</p>` : ''}</div>`).join('')}
 ${p.official === false ? `<p class="upd">${u.noOff}</p>` : ''}
 ${o ? S.map((x) => `<div class="day"><h3><span>${label(x.d, pl.today, lang)}</span><b>${x.lo}° / ${x.hi}°</b></h3><p>${sen(t.wx[x.w] + t.comma + u.pop(x.rain) + (umbrella(x, false, lang)[0] && S.length > 1 ? t.comma + low(umbrella(x, !!v.ty, lang)[1]) : ''))}${text(p, x, pl.off, lang)}</p></div>`).join('')
-      + (k === 'tc' ? `<div class="old"><h3>${u.elder}</h3><ul>${elder(p, S, pl.L, lang).map((x) => `<li>${x}</li>`).join('')}</ul></div>` : '')
-      + `<div class="hr scroll" tabindex="0" aria-label="${u.next3}">${next.map((x) => `<div>${u.hour(hr(x[0]))}${ic(x[4], night(hr(x[0])))}<b>${Math.round(x[1])}°</b>${x[3] ?? 0}%</div>`).join('')}</div>`
-      + `<p class="upd">${p.fix && est ? u.fix : est ? u.model : u.meas}${est && p.last ? ' ' + u.last(when(p.last.at), Math.round(p.last.t * 10) / 10) : ''}</p>`
-      + `<p class="upd">${p.stale ? u.late + ' ' : ''}${pl.h < AM ? u.nextAm : pl.h < PM ? u.nextPm : u.nextMid}</p>` : ''}
+      + (k === 'tc' && !v.miss ? `<div class="old"><h3>${u.elder}</h3><ul>${elder(p, S, pl.L, lang).map((x) => `<li>${x}</li>`).join('')}</ul></div>` : '')
+      + `<div class="hr scroll" tabindex="0" aria-label="${u.next3}"${next.length ? '' : ' hidden'}>${next.map((x) => `<div>${u.hour(hr(x[0]))}${ic(x[4], night(hr(x[0])))}<b>${Math.round(x[1])}°</b>${x[3] ?? 0}%</div>`).join('')}</div>`
+      + (deg == null ? '' : `<p class="upd">${p.fix && est ? u.fix : est ? u.model : u.meas}${est && p.last ? ' ' + u.last(when(p.last.at), Math.round(p.last.t * 10) / 10) : ''}</p>`)
+      + `<p class="upd">${pl.h < AM ? u.nextAm : pl.h < PM ? u.nextPm : u.nextMid}</p>` : ''}
 <button class="more" data-k="${k}">${o ? u.less : u.more}</button></section>`;
   }).join('');
   const f = document.activeElement?.dataset?.k, sc = [...document.querySelectorAll('.hr')].map((x) => x.scrollLeft);
@@ -64,6 +63,7 @@ ${o ? S.map((x) => `<div class="day"><h3><span>${label(x.d, pl.today, lang)}</sp
   if (f) document.querySelector(`.top[data-k="${f}"]`)?.focus({ preventScroll: true });
   document.querySelectorAll('.hr').forEach((x, i) => { x.scrollLeft = sc[i] || 0; });
 }
+const DT = () => [t.tag === 'en' ? 'en-GB' : t.tag, { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }];
 const when = (ms) => { const d = new Date(ms); return `${lang === 'zh' || lang === 'ja' ? `${d.getUTCMonth() + 1}/${d.getUTCDate()}` : `${d.getUTCDate()}/${d.getUTCMonth() + 1}`} ${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`; };
 $('list').onclick = (e) => { const b = e.target.closest('[data-k]'); if (b) { open[b.dataset.k] = !open[b.dataset.k]; draw(); } };
 
@@ -79,7 +79,7 @@ async function load(isOpen) {
     data = d; last = Date.now(); mem.set('data', { ...d, here: undefined });
     say(pos && d.here?.error ? u.hereFail : '');
   } catch {
-    if (data) say(u.offline(new Date(data.now).toLocaleString(t.tag === 'en' ? 'en-GB' : t.tag, { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false })));
+    if (data) say(u.offline(new Date(data.now).toLocaleString(...DT())));
     else $('list').innerHTML = `<p class="wait">${u.dead}</p>`;
   }
   busy = false; draw();
@@ -172,5 +172,8 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then
   if (pref.on !== on) { pref.on = on; mem.set('push', pref); pui(); }
 }).catch(() => {});
 (async () => { load(true).then(async () => { if (mem.get('gps')) { await locate(false); if (pos) load(); } }); })();
-setInterval(draw, 6e4);
-document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - last > 6e5) load(true); });
+// 日期每分鐘重算；從背景切回來立刻重算，再看要不要抓新資料
+setInterval(() => { draw(); if (!document.hidden && Date.now() - last > 18e5) load(); }, 6e4);
+const back = () => { if (document.hidden) return; draw(); if (Date.now() - last > 6e5) load(true); };
+document.addEventListener('visibilitychange', back);
+addEventListener('pageshow', (e) => { if (e.persisted) back(); });
