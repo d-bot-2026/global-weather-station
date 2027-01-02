@@ -1,0 +1,7 @@
+# 不隨網頁部署到 Cloudflare 的檔案
+.git
+.wrangler
+wrangler.jsonc
+node_modules
+.nojekyll
+*.md

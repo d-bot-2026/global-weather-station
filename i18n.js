@@ -33,7 +33,7 @@ const zh = {
     instH: '放到手機桌面，像 App 一樣打開', direct: '直接安裝', words: '手機是其他語言的話，找這個名稱：',
     ios: ['用 Safari 打開這個網頁。在 LINE 裡收到的話，先選「用預設瀏覽器開啟」。', '按分享鍵（方框加向上箭頭）。沒看到就先按「⋯」。', '往下滑，選「加入主畫面」。', '按右上角「加入」，桌面就會出現全家天氣台。', '要收通知的話，從桌面圖示打開，再按「開啟通知」。'],
     and: ['用 Chrome 打開這個網頁。在 LINE 裡收到的話，先選「用預設瀏覽器開啟」。', '按右上角「⋮」。', '選「加到主畫面」或「安裝應用程式」。', '按「安裝」，桌面就會出現全家天氣台。'],
-    f1: '台灣預報與警特報：中央氣象署。其他地方的預報：', f2: '（CC BY 4.0，經整理）。日本實測、警報與颱風路徑：日本氣象廳，經整理翻譯。義大利實測：ARPA Lombardia，警報：MeteoAlarm。荷蘭警報：MeteoAlarm／KNMI，實測：', full: '看全文', f3: '遇到災害，一律以當地官方發布為準。',
+    f1: '台灣預報與警特報：中央氣象署。其他地方的預報：', f2: '（CC BY 4.0，經整理）。日本實測、警報與颱風路徑：日本氣象廳，經整理翻譯。義大利實測：ARPA Lombardia，警報：MeteoAlarm。荷蘭警報：MeteoAlarm／KNMI，實測：', full: '看全文', f4: '警報更新可能比官方慢，歐洲最新警報請看 ', f3: '遇到災害，一律以當地官方發布為準。',
   },
 };
 
@@ -66,7 +66,7 @@ const en = {
     instH: 'Add it to your phone like an app', direct: 'Install now', words: 'If your phone is in another language, look for:',
     ios: ['Open this page in Safari. If you got it in LINE, choose to open it in the default browser first.', 'Tap the Share button (a square with an up arrow). If you do not see it, tap “⋯” first.', 'Scroll down and choose “Add to Home Screen”.', 'Tap “Add” at the top right. The icon appears on your Home Screen.', 'For notifications, open the app from that icon and tap “Turn on notifications”.'],
     and: ['Open this page in Chrome. If you got it in LINE, choose to open it in the default browser first.', 'Tap “⋮” at the top right.', 'Choose “Add to Home screen” or “Install app”.', 'Tap “Install”. The icon appears on your home screen.'],
-    f1: 'Taiwan forecasts and warnings: Central Weather Administration. Other forecasts: ', f2: ' (CC BY 4.0, adapted). Japan observations, warnings and typhoon tracks: Japan Meteorological Agency, edited and translated. Italy observations: ARPA Lombardia. Italy warnings: MeteoAlarm. Netherlands warnings: MeteoAlarm / KNMI, observations: ', full: 'Full text (Chinese)', f3: 'In an emergency, always follow the local authorities.',
+    f1: 'Taiwan forecasts and warnings: Central Weather Administration. Other forecasts: ', f2: ' (CC BY 4.0, adapted). Japan observations, warnings and typhoon tracks: Japan Meteorological Agency, edited and translated. Italy observations: ARPA Lombardia. Italy warnings: MeteoAlarm. Netherlands warnings: MeteoAlarm / KNMI, observations: ', full: 'Full text (Chinese)', f4: 'Warnings here may be delayed. For the latest European ones see ', f3: 'In an emergency, always follow the local authorities.',
   },
 };
 
@@ -99,7 +99,7 @@ const it = {
     instH: 'Aggiungila al telefono come un’app', direct: 'Installa ora', words: 'Se il telefono è in un’altra lingua, cerca:',
     ios: ['Apri questa pagina in Safari. Se l’hai ricevuta su LINE, scegli prima di aprirla nel browser predefinito.', 'Tocca Condividi (quadrato con freccia in alto). Se non lo vedi, tocca prima “⋯”.', 'Scorri in basso e scegli “Aggiungi alla schermata Home”.', 'Tocca “Aggiungi” in alto a destra. L’icona appare nella schermata Home.', 'Per le notifiche, apri l’app da quell’icona e tocca “Attiva le notifiche”.'],
     and: ['Apri questa pagina in Chrome. Se l’hai ricevuta su LINE, scegli prima di aprirla nel browser predefinito.', 'Tocca “⋮” in alto a destra.', 'Scegli “Aggiungi a schermata Home” o “Installa app”.', 'Tocca “Installa”. L’icona appare nella schermata Home.'],
-    f1: 'Previsioni e allerte per Taiwan: Central Weather Administration. Altre previsioni: ', f2: ' (CC BY 4.0, dati rielaborati). Osservazioni e allerte Giappone, tifoni: Japan Meteorological Agency, testi rielaborati e tradotti. Osservazioni Italia: ARPA Lombardia. Allerte Italia: MeteoAlarm. Allerte Paesi Bassi: MeteoAlarm / KNMI, osservazioni: ', full: 'Testo completo (in cinese)', f3: 'In caso di emergenza segui sempre le autorità locali.',
+    f1: 'Previsioni e allerte per Taiwan: Central Weather Administration. Altre previsioni: ', f2: ' (CC BY 4.0, dati rielaborati). Osservazioni e allerte Giappone, tifoni: Japan Meteorological Agency, testi rielaborati e tradotti. Osservazioni Italia: ARPA Lombardia. Allerte Italia: MeteoAlarm. Allerte Paesi Bassi: MeteoAlarm / KNMI, osservazioni: ', full: 'Testo completo (in cinese)', f4: 'Le allerte possono arrivare in ritardo. Per quelle europee più recenti vedi ', f3: 'In caso di emergenza segui sempre le autorità locali.',
   },
 };
 
@@ -131,7 +131,7 @@ const ja = {
     instH: 'スマホに追加して、アプリのように使う', direct: 'インストール', words: 'スマホがほかの言語の場合は、この名前を探してください：',
     ios: ['Safariでこのページを開きます。LINEで受け取った場合は、先に既定のブラウザで開いてください。', '共有ボタン（四角に上矢印）を押します。見えないときは先に「⋯」を。', '下にスクロールして「ホーム画面に追加」を選びます。', '右上の「追加」を押すと、ホーム画面にアイコンが出ます。', '通知を使うには、そのアイコンから開いて「通知をオンにする」を押します。'],
     and: ['Chromeでこのページを開きます。LINEで受け取った場合は、先に既定のブラウザで開いてください。', '右上の「⋮」を押します。', '「ホーム画面に追加」または「アプリをインストール」を選びます。', '「インストール」を押すと、ホーム画面にアイコンが出ます。'],
-    f1: '台湾の予報と警報：中央気象署。その他の予報：', f2: '（CC BY 4.0、加工あり）。日本の観測・警報と台風進路：気象庁の情報を加工。イタリアの観測：ARPA Lombardia、警報：MeteoAlarm。オランダの警報：MeteoAlarm／KNMI、観測：', full: '全文（中国語）', f3: '災害時は必ず現地の公式発表に従ってください。',
+    f1: '台湾の予報と警報：中央気象署。その他の予報：', f2: '（CC BY 4.0、加工あり）。日本の観測・警報と台風進路：気象庁の情報を加工。イタリアの観測：ARPA Lombardia、警報：MeteoAlarm。オランダの警報：MeteoAlarm／KNMI、観測：', full: '全文（中国語）', f4: '警報の反映は遅れることがあります。欧州の最新の警報はこちら：', f3: '災害時は必ず現地の公式発表に従ってください。',
   },
 };
 export const T = { zh, en, it, ja };
